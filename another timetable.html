@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Timetable — Rowspan & Colspan Example</title>
+  <style>
+    :root{--accent:#0f172a;--muted:#f3f6f9;--accent-2:#2563eb}
+    body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(180deg,var(--muted),#fff);padding:28px;color:var(--accent)}
+    .card{max-width:900px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(12,20,40,0.06);overflow:hidden}
+    header{padding:18px 22px;background:var(--accent-2);color:#fff}
+    header h1{margin:0;font-size:1.15rem}
+    table{width:100%;border-collapse:collapse}
+    th,td{border:2px solid #e6eefb;padding:12px;text-align:center}
+    th{background:#e9f0ff;color:var(--accent);font-weight:700}
+
+    /* Use background colors for subject blocks */
+    .sub-math{background:linear-gradient(180deg,#fff7ed,#fff1d6)}
+    .sub-phy{background:linear-gradient(180deg,#eef2ff,#e9f0ff)}
+    .sub-chem{background:linear-gradient(180deg,#fef3f3,#fff0f0)}
+    .sub-cs{background:linear-gradient(180deg,#ecfdf5,#d1fae5)}
+    .sub-break{background:#f8fafc;color:#6b7280;font-style:italic}
+
+    caption{padding:16px 0;font-weight:700;color:#374151}
+
+    /* Emphasize long blocks */
+    td[colspan]{font-weight:700}
+
+    /* Responsive */
+    @media(max-width:640px){
+      th,td{padding:10px;font-size:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-label="Timetable with merged cells">
+    <header>
+      <h1>Thakur College — Class Timetable</h1>
+    </header>
+
+    <table aria-label="Weekly timetable">
+      <caption>Timetable (uses rowspan & colspan to show merged sessions)</caption>
+      <tr>
+        <th>Time \ Day</th>
+        <th>Monday</th>
+        <th>Tuesday</th>
+        <th>Wednesday</th>
+        <th>Thursday</th>
+        <th>Friday</th>
+      </tr>
+
+      <tr>
+        <th>09:00 - 10:00</th>
+        <td class="sub-math">Mathematics</td>
+        <td class="sub-cs" rowspan="2">Computer Science<br><small>(Lab)</small></td>
+        <td class="sub-phy">Physics</td>
+        <td class="sub-math">Mathematics</td>
+        <td class="sub-chem" colspan="1">Chemistry</td>
+      </tr>
+
+      <tr>
+        <th>10:00 - 11:00</th>
+        <td class="sub-phy">Physics</td>
+        <!-- Tuesday cell uses rowspan from above -->
+        <td class="sub-chem">Chemistry</td>
+        <td class="sub-cs">Computer Science</td>
+      </tr>
+
+      <tr>
+        <th>11:00 - 12:00</th>
+        <!-- Longer lecture on Monday uses colspan to span two slots -->
+        <td class="sub-math" colspan="2">Mathematics — Guest Lecture (11:00–12:30)</td>
+        <td class="sub-phy">Physics</td>
+        <td class="sub-chem">Chemistry</td>
+        <td class="sub-cs">Computer Science</td>
+      </tr>
+
+      <tr>
+        <th>12:00 - 01:00</th>
+        <td class="sub-break">Lunch Break</td>
+        <td class="sub-break">Lunch Break</td>
+        <td class="sub-break">Lunch Break</td>
+        <td class="sub-break">Lunch Break</td>
+        <td class="sub-break">Lunch Break</td>
+      </tr>
+
+      <tr>
+        <th>01:00 - 02:00</th>
+        <td class="sub-cs">Computer Lab</td>
+        <td class="sub-chem" rowspan="2">Chemistry<br><small>(Practical)</small></td>
+        <td class="sub-math">Mathematics</td>
+        <td class="sub-phy">Physics</td>
+        <td class="sub-cs">Seminar</td>
+      </tr>
+
+      <tr>
+        <th>02:00 - 03:00</th>
+        <td class="sub-phy">Physics</td>
+        <!-- Tuesday chemistry continues via rowspan -->
+        <td class="sub-math">Tutorial</td>
+        <td class="sub-cs">Project Work</td>
+        <td class="sub-chem">Revision</td>
+      </tr>
+
+    </table>
+  </div>
+</body>
+</html>
